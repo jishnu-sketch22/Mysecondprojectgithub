@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS budget_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE budget_db;
+CREATE TABLE user (id INT AUTO_INCREMENT PRIMARY KEY, username VARCHAR(80) NOT NULL UNIQUE, email VARCHAR(120) NOT NULL UNIQUE, password VARCHAR(255) NOT NULL, currency VARCHAR(10) DEFAULT 'INR', created_at DATETIME DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE category (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(100) NOT NULL, kind VARCHAR(20) NOT NULL DEFAULT 'expense');
+CREATE TABLE expense (id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, category_id INT NOT NULL, amount DECIMAL(12,2) NOT NULL, description VARCHAR(200), spent_on DATE NOT NULL, payment_method VARCHAR(50) DEFAULT 'Other', recurring BOOLEAN DEFAULT FALSE, FOREIGN KEY(user_id) REFERENCES user(id), FOREIGN KEY(category_id) REFERENCES category(id));
+CREATE TABLE income (id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, category_id INT NOT NULL, amount DECIMAL(12,2) NOT NULL, source VARCHAR(100) NOT NULL, received_on DATE NOT NULL, FOREIGN KEY(user_id) REFERENCES user(id), FOREIGN KEY(category_id) REFERENCES category(id));
+CREATE TABLE budget (id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, category_id INT NOT NULL, amount DECIMAL(12,2) NOT NULL, month INT NOT NULL, year INT NOT NULL, FOREIGN KEY(user_id) REFERENCES user(id), FOREIGN KEY(category_id) REFERENCES category(id));
+CREATE TABLE savings_goal (id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, name VARCHAR(100) NOT NULL, target_amount DECIMAL(12,2) NOT NULL, saved_amount DECIMAL(12,2) DEFAULT 0, target_date DATE, FOREIGN KEY(user_id) REFERENCES user(id));
+INSERT INTO category(name,kind) VALUES ('Food','expense'),('Travel','expense'),('Shopping','expense'),('Bills','expense'),('Health','expense'),('Education','expense'),('Other','expense'),('Salary','income'),('Freelance','income'),('Other Income','income');
